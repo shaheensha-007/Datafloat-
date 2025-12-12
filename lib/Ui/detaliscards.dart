@@ -1,5 +1,3 @@
-// lib/screens/detail_page.dart
-
 import 'package:flutter/material.dart';
 import '../Model/Listing_Model.dart';
 
@@ -35,10 +33,8 @@ class _DetailPageState extends State<DetailPage> {
     super.dispose();
   }
 
-  // Image Gallery Implementation (Updated to fix MLS# positioning)
   Widget _buildImageGallery(BuildContext context) {
     final imageCount = widget.listing.pictures.length;
-
     return SliverAppBar(
       expandedHeight: 300.0,
       floating: false,
@@ -65,7 +61,6 @@ class _DetailPageState extends State<DetailPage> {
         background: Stack(
           fit: StackFit.expand,
           children: [
-            // Image Carousel for the Gallery
             imageCount > 0
                 ? PageView.builder(
               controller: _pageController,
@@ -86,11 +81,9 @@ class _DetailPageState extends State<DetailPage> {
               child: const Center(child: Text('No Images Available')),
             ),
 
-            // MLS# Tag (Positioned within the Stack for correct overlay)
-            // Positioned to the right of the back button and left of the share button
             Positioned(
-              top: 10.0,
-              left: 72.0, // Adjusted to clear the leading button
+              top: 35.0,
+              left: 72.0,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
@@ -103,7 +96,6 @@ class _DetailPageState extends State<DetailPage> {
               ),
             ),
 
-            // Image Counter Overlay
             if (imageCount > 0)
               Positioned(
                 bottom: 10,
@@ -139,7 +131,6 @@ class _DetailPageState extends State<DetailPage> {
                 widget.listing.formattedPrice,
                 style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
               ),
-              // Moved Property Type next to Price for better layout
               Text(
                 widget.listing.idcPropertyType,
                 style: const TextStyle(fontSize: 16, color: Colors.grey),
@@ -226,12 +217,10 @@ class _DetailPageState extends State<DetailPage> {
       icon: Icon(icon, color: Colors.blue),
       label: Text(text, style: const TextStyle(color: Colors.blue)),
       onPressed: () {
-        // Implement launch URL/map functionality here
       },
     );
   }
 
-  // FIXED: TabBarView children should be scrollable if their content might overflow
   Widget _buildTabView() {
     return DefaultTabController(
       length: 2,
@@ -246,12 +235,9 @@ class _DetailPageState extends State<DetailPage> {
               Tab(text: 'Listing Agent'),
             ],
           ),
-          // Use Flexible to let the TabBarView take the remaining space
-          // This requires the parent Column to have constrained height, which is
-          // not the case inside a SliverList, hence we keep the fixed height
-          // but ensure the tab content is scrollable.
+
           SizedBox(
-            height: 350, // Slightly increased height for padding/margins
+            height: 350,
             child: TabBarView(
               children: [
                 _buildDetailsTab(),
@@ -264,10 +250,7 @@ class _DetailPageState extends State<DetailPage> {
     );
   }
 
-  // FIXED: Wrapped the details content in a single-child scroll view (ListView/SingleChildScrollView)
   Widget _buildDetailsTab() {
-    // This allows the Remarks text to be arbitrarily long without causing overflow
-    // inside the fixed-height TabBarView SizedBox.
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -286,7 +269,6 @@ class _DetailPageState extends State<DetailPage> {
     );
   }
 
-  // FIXED: Wrapped the agent content in a single-child scroll view
   Widget _buildAgentTab() {
     return SingleChildScrollView(
       child: Padding(

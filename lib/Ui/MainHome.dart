@@ -33,7 +33,6 @@ class _ListPageState extends State<ListPage> {
     super.dispose();
   }
 
-  // --- State Management: Loading and Error Handling ---
   Future<void> _fetchListings() async {
     setState(() {
       _isLoading = true;
@@ -55,12 +54,10 @@ class _ListPageState extends State<ListPage> {
     }
   }
 
-  // --- Search Logic: Filtering the List (by address) ---
   void _filterListings() {
     final query = _searchController.text.toLowerCase();
 
     final filtered = _allListings.where((listing) {
-      // Filters the list by checking if the full address contains the search query
       return listing.idcFullAddress.toLowerCase().contains(query);
     }).toList();
 
@@ -69,7 +66,6 @@ class _ListPageState extends State<ListPage> {
     });
   }
 
-  // --- Navigation Handler ---
   void _navigateToDetail(MyModel.Listing listing) {
     Navigator.push(
       context,
@@ -79,31 +75,34 @@ class _ListPageState extends State<ListPage> {
     );
   }
 
-  // --- UI Components ---
 
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: TextField(
-        controller: _searchController,
-        decoration: InputDecoration(
-          hintText: 'Search by address...',
-          prefixIcon: const Icon(Icons.search),
-          suffixIcon: _searchController.text.isNotEmpty
-              ? IconButton(
-            icon: const Icon(Icons.clear),
-            onPressed: () => setState(() {
-              _searchController.clear();
-              _filterListings();
-            }),
-          )
-              : null,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10.0),
-            borderSide: BorderSide.none,
+  Widget _buildSearchBarForAppBar() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.35),
+        borderRadius: BorderRadius.circular(10.0),
+      ),
+      height: 40,
+      child: Center(
+        child: TextField(
+          style: const TextStyle(color: Colors.white),
+          cursorColor: Colors.white,
+          decoration: InputDecoration(
+            border: InputBorder.none,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+            hintText: 'Wheeler, MI',
+            hintStyle: TextStyle(color: Colors.white70),
+            prefixIcon: const Icon(Icons.search, color: Colors.white),
+            suffixIcon: _searchController.text.isNotEmpty
+                ? IconButton(
+              icon: const Icon(Icons.close, color: Colors.white),
+              onPressed: () => setState(() {
+                _searchController.clear();
+                _filterListings();
+              }),
+            )
+                : null,
           ),
-          filled: true,
-          fillColor: Colors.grey[200],
         ),
       ),
     );
@@ -246,17 +245,17 @@ class _ListPageState extends State<ListPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Listings'),
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 16.0),
-            child: Icon(Icons.search),
-          ),
-        ],
+        backgroundColor: Colors.blue[600],
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
+        title: _buildSearchBarForAppBar(),
+        automaticallyImplyLeading: true,
       ),
       body: Column(
         children: [
-          _buildSearchBar(),
+          SizedBox(
+            height: 30,
+          ),
           Expanded(
             child: bodyContent,
           ),
