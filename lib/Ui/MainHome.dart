@@ -1,5 +1,5 @@
+import 'package:datafloat/Ui/detaliscards.dart';
 import 'package:datafloat/services/ApiServies.dart';
-import 'package:datafloat/view/detaliscards.dart';
 import 'package:flutter/material.dart';
 import 'package:datafloat/Model/Listing_Model.dart' as MyModel;
 
@@ -82,26 +82,28 @@ class _ListPageState extends State<ListPage> {
         color: Colors.white.withOpacity(0.35),
         borderRadius: BorderRadius.circular(10.0),
       ),
-      height: 40,
+      height: 50,
       child: Center(
         child: TextField(
-          style: const TextStyle(color: Colors.white),
-          cursorColor: Colors.white,
+          controller: _searchController,
           decoration: InputDecoration(
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-            hintText: 'Wheeler, MI',
-            hintStyle: TextStyle(color: Colors.white70),
-            prefixIcon: const Icon(Icons.search, color: Colors.white),
+            hintText: 'Search by address...',
+            prefixIcon: const Icon(Icons.search),
             suffixIcon: _searchController.text.isNotEmpty
                 ? IconButton(
-              icon: const Icon(Icons.close, color: Colors.white),
+              icon: const Icon(Icons.clear),
               onPressed: () => setState(() {
                 _searchController.clear();
                 _filterListings();
               }),
             )
                 : null,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10.0),
+              borderSide: BorderSide.none,
+            ),
+            filled: true,
+            fillColor: Colors.grey[200],
           ),
         ),
       ),
@@ -244,6 +246,7 @@ class _ListPageState extends State<ListPage> {
     }
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.blue[600],
         elevation: 0,

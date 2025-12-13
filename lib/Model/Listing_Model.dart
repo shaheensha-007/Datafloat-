@@ -1,5 +1,4 @@
-import 'dart:convert';
-import 'package:intl/intl.dart'; // Add 'intl: ^0.18.1' to your pubspec.yaml if you don't have it
+import 'package:intl/intl.dart';
 
 class Listing {
   final String propertyRT;
@@ -44,7 +43,6 @@ class Listing {
       cmnCmnKey: json['CMNCMNKEY'] as int,
       listAgentName: json['LISTAGENTNAME'] as String?,
       listAgentOffice: json['LISTAGENTOFFICE'] as String?,
-      // Handle potential null or malformed PICTURE array
       pictures: (json['PICTURE'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
@@ -54,7 +52,6 @@ class Listing {
       beds: json['BEDS'] as int?,
       idcRemarks: json['IDCREMARKS'] as String?,
       idcStatus: json['IDCSTATUS'] as String,
-      // Handle potential number types (int/double) for price conversion
       idcListPrice: (json['IDCLISTPRICE'] as num).toDouble(),
       idcDisplayAddress: json['IDCDISPLAYADDRESS'] as bool? ?? true,
       mlsPhotoCount: json['MLSPHOTOCOUNT'] as int? ?? 0,
@@ -64,14 +61,12 @@ class Listing {
     );
   }
 
-  // Helper method for currency formatting
   String get formattedPrice {
     final formatter = NumberFormat.currency(locale: 'en_US', symbol: '\$', decimalDigits: 0);
     return formatter.format(idcListPrice);
   }
 }
 
-// Top-level model for the entire JSON file structure
 class ListingResponse {
   final List<Listing> data;
 
